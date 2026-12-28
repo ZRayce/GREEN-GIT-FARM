@@ -12,6 +12,8 @@ jobs:
       contents: write
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      FARM_GIT_NAME: ${{ vars.FARM_GIT_NAME || 'ZRayce' }}
+      FARM_GIT_EMAIL: ${{ vars.FARM_GIT_EMAIL || 'zerorayce@gmail.com' }}
 
     steps:
       - name: Checkout repository
@@ -142,9 +144,9 @@ jobs:
 
       - name: Commit and Push
         run: |
-          git config --local user.name "ZRayce"
-          git config --local user.email "zerorayce@gmail.com" 
+          git config --local user.name "$FARM_GIT_NAME"
+          git config --local user.email "$FARM_GIT_EMAIL"
           
           git add .commit_log
-          git commit --author="ZRayce <zerorayce@gmail.com>" -m "$COMMIT_MSG"
+          git commit --author="$FARM_GIT_NAME <$FARM_GIT_EMAIL>" -m "$COMMIT_MSG"
           git push
