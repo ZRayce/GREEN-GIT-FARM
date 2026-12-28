@@ -49,7 +49,19 @@ Want your own automated green squares? Just follow these exact steps. It takes l
 1. Look at the top right of this page and click the **Fork** button.
 2. Click **Create fork**. This makes a copy of the farm on your own GitHub account.
 
-### Step 2: Give the Bot Permission to Plant
+### Step 2: Customize Your Commit Identity (Optional)
+
+By default, the farm keeps the original author's commit identity so existing setups continue to work. If you want commits from your fork to use your own identity, add two **repository variables**:
+
+1. Open your fork and go to **Settings → Secrets and variables → Actions → Variables**.
+2. Click **New repository variable** and add:
+   - Name: `FARM_GIT_NAME` · Value: the name you want shown on commits.
+   - Name: `FARM_GIT_EMAIL` · Value: the email associated with your GitHub account.
+3. Save each variable. No workflow-file edits are needed.
+
+These are Actions variables, not secrets; the values are not credentials. For email privacy, you can use your GitHub-provided `noreply` email address. If either variable is not set, the workflow falls back to the original defaults (`ZRayce` and `zerorayce@gmail.com`).
+
+### Step 3: Give the Bot Permission to Plant
 *By default, GitHub blocks automated bots from making changes. We need to give it permission.*
 1. In your newly forked repository, click the **Settings** tab near the top.
 2. On the left sidebar, click **Actions**, then click **General**.
@@ -57,7 +69,7 @@ Want your own automated green squares? Just follow these exact steps. It takes l
 4. Select **Read and write permissions**.
 5. Click the green **Save** button.
 
-### Step 3: Start the Tractor
+### Step 4: Start the Tractor
 1. Click the **Actions** tab near the top of your repository.
 2. You will see a warning that workflows are disabled. Click the green **I understand my workflows, go ahead and enable them** button.
 3. On the left side, click on **Auto Commit Farm**.
