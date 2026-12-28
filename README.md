@@ -76,6 +76,25 @@ We keep things incredibly lightweight around here:
 * **Keeps the yard clean:** It writes its logs to a hidden `.commit_log` file, keeping your main directory spotless.
 * **Fully automatic:** Set the cron schedule and let the bot do the heavy lifting. 
 
+## 💬 The Quote Field
+
+Every run picks one random message from the `QUOTES` collection in [`.github/workflows/auto-commit.yml`](.github/workflows/auto-commit.yml). The selected line becomes the commit message and is also recorded in `.commit_log` with a timestamp. The collection keeps the farm's commit history playful, varied, and on-theme.
+
+### Want to plant a new quote?
+
+1. Open `.github/workflows/auto-commit.yml` and find the `QUOTES=( ... )` array.
+2. Add one original, one-line message as a new double-quoted entry. A little farming humor, coding motivation, or cozy developer energy fits right in.
+3. Keep messages friendly and suitable for a public commit history. Avoid private information, credentials, offensive content, and near-duplicates.
+4. Test the workflow with **Run workflow** on your own fork before proposing the change upstream.
+
+For example:
+
+```bash
+"Planting progress, not perfection. 🌾"
+```
+
+---
+
 ## ⚠️ Notice from the Sheriff
 
 Look, farming green squares is fun, but don't try to sell this crop at the recruiter farmer's market. Anybody looking closely can tell it's an automated bot. Use this to cure your own hatred of gray boxes, but let your actual coding projects be your real cash crop. 
